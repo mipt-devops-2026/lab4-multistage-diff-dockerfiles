@@ -1,0 +1,9 @@
+FROM system:latest
+
+COPY --chown=app:app . .
+
+RUN npm ci && \
+    npm run build && \
+    npm prune --production && \
+    npm cache clean --force && \
+    rm -rf node_modules src .next/cache
